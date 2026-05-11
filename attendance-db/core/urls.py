@@ -1,0 +1,85 @@
+from django.urls import path
+
+from .views import (
+    ApproveLeaveView,
+    AttendanceSummaryView,
+    CancelLeaveView,
+    EmployeeAttendanceView,
+    EmployeeDetailView,
+    EmployeeLeaveListView,
+    LeaveBalanceView,
+    ManagerListView,
+    NotificationListView,
+    NotificationReadView,
+    RejectLeaveView,
+    SubmitLeaveRequestView,
+    TeamLeaveListView,
+)
+
+urlpatterns = [
+    path(
+        "employee/<str:employee_code>/",
+        EmployeeDetailView.as_view(),
+        name="employee-detail",
+    ),
+    path(
+        "employee/<str:employee_code>/attendance/",
+        EmployeeAttendanceView.as_view(),
+        name="employee-attendance",
+    ),
+    path(
+        "employee/<str:employee_code>/attendance/summary/",
+        AttendanceSummaryView.as_view(),
+        name="attendance-summary",
+    ),
+    path(
+        "employee/<str:employee_code>/leave/",
+        EmployeeLeaveListView.as_view(),
+        name="employee-leave-list",
+    ),
+    path(
+        "employee/<str:employee_code>/leave/submit/",
+        SubmitLeaveRequestView.as_view(),
+        name="submit-leave-request",
+    ),
+    path(
+        "employee/<str:employee_code>/leave/<int:leave_id>/",
+        CancelLeaveView.as_view(),
+        name="cancel-leave",
+    ),
+    path(
+        "employee/<str:employee_code>/leave-balance/",
+        LeaveBalanceView.as_view(),
+        name="leave-balance",
+    ),
+    path(
+        "employee/<str:employee_code>/team-leaves/",
+        TeamLeaveListView.as_view(),
+        name="team-leaves",
+    ),
+    path(
+        "employee/<str:employee_code>/notifications/",
+        NotificationListView.as_view(),
+        name="notifications-list",
+    ),
+    path(
+        "employee/<str:employee_code>/notifications/<int:notification_id>/read/",
+        NotificationReadView.as_view(),
+        name="notification-read",
+    ),
+    path(
+        "leave/<int:leave_id>/approve/",
+        ApproveLeaveView.as_view(),
+        name="approve-leave",
+    ),
+    path(
+        "leave/<int:leave_id>/reject/",
+        RejectLeaveView.as_view(),
+        name="reject-leave",
+    ),
+    path(
+        "managers/",
+        ManagerListView.as_view(),
+        name="manager-list",
+    ),
+]
